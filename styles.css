@@ -1,0 +1,423 @@
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;     /* vertical */
+    /*
+    Challenge:
+    Find a web safe font you like, and add it 
+    to your card.
+    */
+    font-family: 'Dancing Script', cursive, 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background:
+        linear-gradient(
+            135deg,
+            #1a001f,
+            #0f0f2d
+        );
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;          /* Matches width to make a perfect square */
+    border-radius: 50%;     /* Cuts the square into a perfect circle */
+    object-fit: cover;      /* Prevents image distortion */
+    position: absolute;
+    top:0;
+    left:0;
+    border: 3px solid white; /* Adds a clean frame around the picture */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    z-index: 2;
+}
+.avatar-frame {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+    width: 150px;
+    height: 150px;
+
+    pointer-events: none;
+}
+.avatar-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+.border {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+    filter:  
+        blur(0px)
+        hue-rotate(180deg)
+        drop-shadow(0 0 8px plum);
+    opacity: 0.7;
+}
+/* FIX: Replaced .avatar-hover so it triggers when hovering over the card container */
+.card:hover .avatar {
+    cursor: pointer;
+    transform: translateY(-5px) scale(1.05);    /* Slightly enlarges the image by 5% */
+    filter: contrast(1.5) brightness(1.2);    /* Brightens the image subtly */
+}
+
+.card {
+    width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: inline-block;
+    justify-content: space-around;
+    text-align: center;
+    background: purple;
+    color: white;
+    border: 10px solid plum;
+    border-radius: 14px;
+    transition: background 1.2s ease, transform 0.6s ease; 
+    box-shadow: 0 0 10px rgba(255,255,255,0.2),
+        0 0 30px rgba(221,160,221,0.4);
+    position:relative;
+    /*
+    Challenge:
+    Find a color palette you like on Coolors.co
+    and use it in your business card.
+     */
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 500px;
+    height: 250px;
+
+    background-image: url("images/vine.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    filter:  
+        blur(0px)
+        hue-rotate(180deg)
+        drop-shadow(0 0 8px plum);
+    opacity: 0.7;
+
+}
+.card:hover {
+    cursor:pointer;
+    background: #c71585;
+    transform:  translateY(-8px)
+                rotateX(4deg)
+                rotateY(-4deg);
+    
+}
+
+.vines {
+    position:absolute;
+    top: 0px;
+    left: 1px;
+    height: 530px;
+    width: 440px;
+    filter:  
+        blur(0px)
+        hue-rotate(180deg)
+        drop-shadow(0 0 8px plum);
+    opacity: 0.3;
+}
+/* Apply this class only to your card components in the HTML */
+.card-info {
+    text-align: center;
+    display: block;
+}
+.status {
+      position: relative;
+      z-index: 1;
+}
+.card-info h3 {
+    display:inline-block;
+    margin: 0 0 5px 0;
+    padding: 0 16px;
+    font-size: 32px;
+    color: #f3e5f5;
+    font-weight: 800;
+    transition: transform 0.6s ease-in-out, background 1.2s ease-out, color 0.8s ease-out;
+}
+.card-info h3:hover {
+    background: purple;
+    color: ghostwhite;
+    border-radius: 16px;
+    transform: scale(1.1);
+}
+
+.card-info p {
+    display:block;
+    font-family: fantasy;
+    margin: 1 0 10px 0;
+    color: #f3e5f5;
+    font-size: 26px;
+    font-weight: 400;
+    padding: 0px 0;
+    border-radius: 16px;
+    transition: transform 1.2s ease-in-out, background 1.2s ease-in-out, color 0.6s ease-out;
+}
+
+.card-info p:hover {
+    background: #132000;
+    color: green;
+    transform: scale(1.1);
+}
+
+.card-info h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: auto auto;
+    padding: 2px 8px;
+    font-size: 20px;
+    font-weight: 400;
+    color: whitesmoke;
+    display:table;
+    border-radius: 24px;
+    transition: background 0.9s ease-in-out, transform 0.9s ease, color 0.6s ease-out;
+}
+
+.card-info h4:hover {
+    color:ghostwhite;
+    transform: scale(1.2);
+    background: blue;
+}
+
+.card-btn {
+    display:inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: ghostwhite;
+    border-radius: 999px;
+    width: 130px;
+    font-weight: bold;
+    transition: background 1.2s ease, color 1.2s ease;
+}
+.card-btn:hover {
+    background: blueviolet;
+    color:white;
+}
+
+.discord-user {
+    display: flex;
+    padding: 10px 16px;
+    margin: auto auto;
+    justify-content: center;
+    background: ghostwhite;
+    font-weight: bold;
+    border-radius: 24px;
+    transition: background 1s ease-in, color 1.2s ease-in-out;
+    
+}
+
+.discord-user:hover {
+    background: blueviolet;
+    color: whitesmoke;
+}
+
+.youtube {
+    color:black;
+    text-decoration: none;
+    background: white;
+    font-family: 'Courier New', Courier, monospace;
+    width: 90px;
+    padding: 6px 5px;
+    border-radius: 12px;
+    transition: background 1s ease-in, color 1.2s ease-in-out;
+}
+.youtube:hover {
+    background: blueviolet;
+    color: whitesmoke;
+}
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Make decorative vines non-interactive so buttons receive clicks */
+.vines { pointer-events: none; z-index: 0; }
+
+.links { position: relative; z-index: 3; }
+/* Game Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #2d0052, #1a001f);
+    margin: 5% auto;
+    padding: 30px;
+    border: 3px solid plum;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    color: white;
+    box-shadow: 0 0 30px rgba(221, 160, 221, 0.6);
+    animation: slideIn 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 28px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.close {
+    color: #f3e5f5;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: plum;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game-container label {
+    font-weight: bold;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.game-container select {
+    padding: 10px;
+    border: 2px solid plum;
+    border-radius: 8px;
+    background: #1a001f;
+    color: white;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    cursor: pointer;
+}
+
+.game-container select:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(221, 160, 221, 0.5);
+}
+
+.game-btn {
+    padding: 12px 20px;
+    background: plum;
+    border: none;
+    border-radius: 8px;
+    color: #1a001f;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
+}
+
+.game-btn:hover {
+    background: #e0a0e0;
+    transform: scale(1.05);
+}
+
+.hint-btn {
+    background: blueviolet;
+    color: white;
+}
+
+.hint-btn:hover {
+    background: #8a2be2;
+}
+
+.game-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.game-input-group input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid plum;
+    border-radius: 8px;
+    background: #1a001f;
+    color: white;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-input-group input:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(221, 160, 221, 0.5);
+}
+
+.game-message {
+    text-align: center;
+    font-size: 16px;
+    color: #f3e5f5;
+    min-height: 20px;
+    margin: 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+}
+
+/*
+Stretch goals:
+Find other ways you can personalize 
+the design of your business card, e.g.:
+- change the border(s)
+- add border radius
+- shuffle the layout
+- shadows        🤯
+- hover effects  🤯🤯
+- animations     🤯🤯🤯
+*/
+
